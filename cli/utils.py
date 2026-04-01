@@ -4,11 +4,11 @@ from typing import List, Optional, Tuple, Dict
 from rich.console import Console
 
 from cli.models import AnalystType
-from tradingagents.llm_clients.model_catalog import get_model_options
+from tradingagents.instruments import normalize_instrument_symbol
 
 console = Console()
 
-TICKER_INPUT_EXAMPLES = "Examples: SPY, CNC.TO, 7203.T, 0700.HK"
+TICKER_INPUT_EXAMPLES = "Examples: SPY, CNC.TO, 7203.T, 0700.HK, BTC-USD, ETH/USDT"
 
 ANALYST_ORDER = [
     ("Market Analyst", AnalystType.MARKET),
@@ -39,8 +39,8 @@ def get_ticker() -> str:
 
 
 def normalize_ticker_symbol(ticker: str) -> str:
-    """Normalize ticker input while preserving exchange suffixes."""
-    return ticker.strip().upper()
+    """Normalize symbol input for both equities and cryptocurrencies."""
+    return normalize_instrument_symbol(ticker)
 
 
 def get_analysis_date() -> str:
@@ -136,6 +136,7 @@ def select_research_depth() -> int:
 
 def select_shallow_thinking_agent(provider) -> str:
     """Select shallow thinking llm engine using an interactive selection."""
+    from tradingagents.llm_clients.model_catalog import get_model_options
 
     choice = questionary.select(
         "Select Your [Quick-Thinking LLM Engine]:",
@@ -164,6 +165,7 @@ def select_shallow_thinking_agent(provider) -> str:
 
 def select_deep_thinking_agent(provider) -> str:
     """Select deep thinking llm engine using an interactive selection."""
+    from tradingagents.llm_clients.model_catalog import get_model_options
 
     choice = questionary.select(
         "Select Your [Deep-Thinking LLM Engine]:",
